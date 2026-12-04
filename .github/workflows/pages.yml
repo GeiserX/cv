@@ -31,8 +31,10 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends poppler-utils fonts-crosextra-caladea
-          google-chrome --headless=new --no-sandbox --disable-gpu --no-pdf-header-footer \
-            --print-to-pdf="$PWD/_site/sergio-fernandez-cv.pdf" "file://$PWD/_site/index.html"
+          sed '\|<script defer src="https://umami.geiser.cloud/script.js"|d' _site/index.html > _site/.cv-print.html
+          trap 'rm -f _site/.cv-print.html' EXIT
+          timeout 60s google-chrome --headless=new --no-sandbox --disable-gpu --no-pdf-header-footer \
+            --print-to-pdf="$PWD/_site/sergio-fernandez-cv.pdf" "file://$PWD/_site/.cv-print.html"
           pages=$(pdfinfo _site/sergio-fernandez-cv.pdf | awk '/^Pages:/{print $2}')
           echo "CV pages: $pages"
           # The page is designed to print on two A4 pages; three is tolerated for font differences, more fails the deploy.

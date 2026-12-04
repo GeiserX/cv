@@ -12,7 +12,7 @@ One HTML file, no build. `index.html` holds the page and its print stylesheet, a
 
 ## How it works
 
-- `index.html` is the whole site. Inline CSS, system fonts, no JavaScript.
+- `index.html` is the whole site. The page uses inline CSS, system fonts and self-hosted Umami for visit counts.
 - Two blocks inside it are generated: the latest blog posts (from the [blog](https://geiser.cloud) RSS) and the top ten repositories by stars (from the GitHub API). `scripts/update_content.py` rewrites them and touches nothing else; `.github/workflows/update-content.yml` runs it every twelve hours and commits only when something changed. Hand-written project descriptions survive a refresh.
 - `.github/workflows/pages.yml` deploys the site with GitHub Actions and prints the CV with headless Chrome. It fails if the CV runs past three A4 pages.
 - `.github/workflows/portfolio.yml` rebuilds the blog's [portfolio page](https://geiser.cloud/portfolio/) from the same repository list every six hours through [ghost-github-portfolio](https://github.com/GeiserX/ghost-github-portfolio); its config is `portfolio/config.yml`.
